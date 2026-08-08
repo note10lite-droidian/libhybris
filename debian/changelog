@@ -1,3 +1,21 @@
+libhybris (0.1.0+git20200424-5+r7cam1) bookworm; urgency=medium
+
+  * Rebuild at commit 60b7e82 (droidian/libhybris, lindroid.drm branch, "next"
+    snapshot) against a libc6 2.41 build-essential container instead of 2.42,
+    so the output stays installable on the samsung-r7 101-snapshot base
+    (droidian-101 apt overlay) without forcing a glibc cascade.
+  * Fixes black camera on the r7 (SM-N770F): the 101-frozen libhybris
+    (git20250520.production) flat-loads Android HALs and cannot resolve the
+    LatencyMode AIDL symbol out of libaudioclient_aidl_conversion.so, so
+    libgstdroid self-blacklists and droidcamsrc never registers. This build's
+    namespace/symbol resolution fixes it: droidcamsrc registers, no symbol
+    error, camera pipeline comes up. Root cause isolated by diffing 101 vs
+    next package versions with only libhybris changed (GSI and gst-droid
+    identical); proven live on device 2026-08-03, packaging deferred at the
+    time pending this change (GUNLUK G1.25).
+
+ -- Yunus Tan <yunus.tan@outlook.com.tr>  Sat, 08 Aug 2026 12:00:00 +0300
+
 libhybris (0.1.0+git20200424-5) unstable; urgency=medium
 
   * Rebuild
